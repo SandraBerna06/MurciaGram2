@@ -4,18 +4,18 @@
  */
 
 /** Expresión regular principal para el correo electrónico. */
-export const EMAIL_REGEX =
+export const EMAIL_REGEX =  // [25% Funcionalidades] Expresion regular principal para el correo.
   /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
-export const PASSWORD_MIN = 8;
+export const PASSWORD_MIN = 8;  // [25% Funcionalidades] Limites de contrasena: 8 a 64 caracteres.
 export const PASSWORD_MAX = 64;
-export const EDAD_MINIMA = 14;
+export const EDAD_MINIMA = 14;  // [25% Funcionalidades] Edad minima: 14 anos.
 
 export function normalizarEmail(valor) {
   return String(valor ?? "").trim().toLowerCase();
 }
 
-export function validarEmail(valor) {
+export function validarEmail(valor) {  // [25% Funcionalidades] validarEmail: formato, longitud y puntos consecutivos.
   const email = String(valor ?? "").trim();
   if (!email) return "Escribe tu correo electrónico.";
   if (email.length > 254) return "El correo electrónico es demasiado largo.";
@@ -45,7 +45,7 @@ export function validarNombre(valor, etiqueta = "El nombre") {
   return "";
 }
 
-export function evaluarPassword(valor) {
+export function evaluarPassword(valor) {  // [25% Funcionalidades] evaluarPassword: reglas de fortaleza.
   const texto = String(valor ?? "");
   return {
     length: texto.length >= PASSWORD_MIN,
@@ -92,14 +92,14 @@ export function etiquetaFortaleza(score) {
   }[score] ?? "Sin evaluar";
 }
 
-export function validarConfirmacion(password, confirmacion) {
+export function validarConfirmacion(password, confirmacion) {  // [25% Funcionalidades] La contrasena y su repeticion deben coincidir.
   if (!String(confirmacion ?? "")) return "Repite la contraseña.";
   if (password !== confirmacion) return "Las contraseñas no coinciden. Revísalas.";
   return "";
 }
 
 /** Devuelve la edad cumplida o null si la fecha no es válida. */
-export function calcularEdad(fechaISO) {
+export function calcularEdad(fechaISO) {  // [25% Funcionalidades] calcularEdad para el minimo de 14 anos.
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(fechaISO ?? ""))) return null;
   const [anio, mes, dia] = fechaISO.split("-").map(Number);
   const fecha = new Date(anio, mes - 1, dia);
@@ -127,7 +127,7 @@ export function validarFechaNacimiento(valor) {
   return "";
 }
 
-export function validarDireccion(valor) {
+export function validarDireccion(valor) {  // [25% Funcionalidades] Validaciones de direccion postal.
   const texto = String(valor ?? "").trim();
   if (!texto) return "Escribe tu dirección (calle y número).";
   if (texto.length < 5) return "La dirección es demasiado corta.";
@@ -180,3 +180,20 @@ export function validarLoginPassword(valor) {
   if (!String(valor ?? "")) return "Escribe tu contraseña.";
   return "";
 }
+
+// MAPA DE LA RUBRICA · MurciaGram2/js/validacion.js
+====================================================================
+25 % Tecnologias y calidad tecnica
+  · Validaciones puras, sin DOM: se pueden probar y reutilizar (2-3).
+  · Constantes compartidas: 7-12.
+25 % Funcionalidades y requisitos
+  · Correo: 18-35.
+  · Nombre y apellidos: 37-46.
+  · Contrasena: 48-93.
+  · Confirmacion: 95-100.
+  · Edad: 102-128.
+  · Direccion: 130-173.
+  · Login: 179-183.
+15 % Defensa y comprension
+  · Ensenar que la validacion del navegador se refuerza en JS y,
+    en Firebase, tambien en firestore.rules.

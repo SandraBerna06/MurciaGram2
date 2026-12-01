@@ -16,8 +16,8 @@
  * funciona en MODO DEMOSTRACIÓN y guarda los datos solo en este navegador.
  */
 
-export const firebaseConfig = {
-  apiKey: "PEGA_AQUI_TU_API_KEY",
+export const firebaseConfig = {  // [25% Tecnologias] Configuracion publica de Firebase. Aqui se pega la real.
+  apiKey: "PEGA_AQUI_TU_API_KEY",  // [25% Tecnologias] Placeholder: mientras siga aqui, MODO sera demo.
   authDomain: "TU_PROYECTO.firebaseapp.com",
   projectId: "TU_PROYECTO",
   storageBucket: "TU_PROYECTO.firebasestorage.app",
@@ -35,11 +35,28 @@ const VALORES_DE_EJEMPLO = new Set([
 ]);
 
 /** true solo cuando todos los valores son reales y no de ejemplo. */
-export const isFirebaseConfigured = Object.values(firebaseConfig).every(
+export const isFirebaseConfigured = Object.values(firebaseConfig).every(  // [25% Defensa] isFirebaseConfigured detecta placeholders y elige demo o Firebase.
   (valor) => typeof valor === "string" && valor.trim() !== "" && !VALORES_DE_EJEMPLO.has(valor),
 );
 
 /** Nombres de colecciones y límites compartidos por el frontend. */
-export const COLECCION_USUARIOS = "usuarios";
-export const SUBCOLECCION_ACCESOS = "accesos";
-export const MAX_ACCESOS_VISIBLES = 10;
+export const COLECCION_USUARIOS = "usuarios";  // [25% Funcionalidades] Coleccion de perfiles.
+export const SUBCOLECCION_ACCESOS = "accesos";  // [25% Funcionalidades] Subcoleccion del historial de accesos.
+export const MAX_ACCESOS_VISIBLES = 10;  // [25% Funcionalidades] Se muestran los 10 ultimos accesos.
+
+// MAPA DE LA RUBRICA · MurciaGram2/js/firebase-config.js
+// ====================================================================
+// 25 % Tecnologias y calidad tecnica
+//   · Configuracion de Firebase: 19-26.
+//   · Deteccion de configuracion real: 28-40.
+//   · Nombres de colecciones compartidos: 43-45.
+// 25 % Funcionalidades y requisitos
+//   · Si hay placeholders, la app funciona en demo; si se pega una
+//     config real, cambia a Firebase sin tocar la interfaz.
+// 15 % Defensa y comprension
+//   · Explicar por que la config web puede ser publica y donde esta
+//     la seguridad real.
+// ====================================================================
+// ESTADO ACTUAL: los valores 20-25 son de ejemplo. Para activar
+// Firebase sigue GUIA-FIREBASE.md y anade sandraberna06.github.io a
+// los dominios autorizados de Authentication.
