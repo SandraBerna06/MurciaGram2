@@ -5,7 +5,7 @@
    Mobile-first: base < 600px, mejoras en 600px y > 800px.
    ============================================================ */
 
-:root {  /* [25% Estetica] Tokens propios de la fase de cuentas: errores, avisos y botones. */
+:root {  /* [Estetica] Tokens propios de la fase de cuentas: errores, avisos y botones. */
   --danger: #b42318;
   --danger-soft: #fef3f2;
   --danger-line: #f3b6b0;
@@ -97,7 +97,7 @@ body.auth-page {
 }
 
 /* ===== Retícula de autenticación ===== */
-.auth {  /* [25% Responsive] Rejilla de autenticacion: una columna en movil. */
+.auth {  /* [Responsive] Rejilla de autenticacion: una columna en movil. */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem;
@@ -108,7 +108,7 @@ body.auth-page {
 }
 
 /* ===== Panel visual ===== */
-.auth__visual {  /* [25% Estetica] Panel visual con imagen y mensaje. */
+.auth__visual {  /* [Estetica] Panel visual con imagen y mensaje. */
   position: relative;
   isolation: isolate;
   display: flex;
@@ -201,7 +201,7 @@ body.auth-page {
 
 /* ===== Tarjeta de formulario ===== */
 .auth__panel { min-inline-size: 0; }
-.auth-card {  /* [25% Estetica] Tarjeta del formulario. */
+.auth-card {  /* [Estetica] Tarjeta del formulario. */
   inline-size: 100%;
   max-inline-size: 36rem;
   margin-inline: auto;
@@ -284,7 +284,7 @@ body.auth-page {
 .form-alert:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* ===== Formularios ===== */
-.form-grid { display: grid; gap: .95rem; }  /* [25% Tecnologias] Formulario con CSS Grid. */
+.form-grid { display: grid; gap: .95rem; }  /* [Tecnologias] Formulario con CSS Grid. */
 .form-row { display: grid; gap: .95rem; }
 .form-fieldset {
   min-inline-size: 0;
@@ -304,7 +304,7 @@ body.auth-page {
 }
 .form-fieldset .form-grid { gap: .85rem; }
 
-.field { display: flex; flex-direction: column; gap: .32rem; min-inline-size: 0; }  /* [25% Tecnologias] Campo en columna con Flexbox. */
+.field { display: flex; flex-direction: column; gap: .32rem; min-inline-size: 0; }  /* [Tecnologias] Campo en columna con Flexbox. */
 .field > label,
 .field__label { color: var(--ink-soft); font-size: .82rem; font-weight: 750; line-height: 1.3; }
 .req { color: var(--accent); }
@@ -364,7 +364,7 @@ body.auth-page {
 .input::-ms-clear { display: none; }
 
 .field__hint { color: var(--muted); font-size: .75rem; line-height: 1.45; }
-.field__error {  /* [25% Usabilidad] Mensaje de error del campo. */
+.field__error {  /* [Usabilidad] Mensaje de error del campo. */
   display: none;
   color: var(--danger);
   font-size: .77rem;
@@ -385,7 +385,7 @@ body.auth-page {
 .field.is-valid .field__icon { color: var(--success); }
 
 /* ===== Mostrar / ocultar contraseña ===== */
-.password-toggle {  /* [25% Funcionalidades] Boton de mostrar u ocultar contrasena. */
+.password-toggle {  /* [Funcionalidades] Boton de mostrar u ocultar contrasena. */
   position: absolute;
   z-index: 2;
   right: .3rem;
@@ -674,7 +674,7 @@ body.auth-page {
 .auth-dialog .form-alert { margin-top: 1rem; margin-bottom: 0; }
 
 /* ===== Página de cuenta ===== */
-.account {  /* [25% Estetica] Pagina de cuenta. */
+.account {  /* [Estetica] Pagina de cuenta. */
   inline-size: 100%;
   max-inline-size: 1100px;
   margin-inline: auto;
@@ -754,7 +754,7 @@ body.auth-page {
 .badge--pending { color: #fef0c7; border-color: rgba(254, 240, 199, .3); background: rgba(181, 71, 8, .25); }
 
 .account > .form-alert { margin-top: 1rem; margin-bottom: 0; }
-.account-grid { display: grid; gap: 1rem; margin-top: 1rem; }  /* [25% Tecnologias] Rejilla de paneles de la cuenta. */
+.account-grid { display: grid; gap: 1rem; margin-top: 1rem; }  /* [Tecnologias] Rejilla de paneles de la cuenta. */
 .panel {
   min-inline-size: 0;
   padding: 1.15rem;
@@ -776,7 +776,7 @@ body.auth-page {
 .panel__hint { margin-top: .25rem; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .panel__body { margin-top: .9rem; }
 
-.account-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: 1rem; }  /* [25% Estetica] Tres cifras de uso en una fila. */
+.account-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: 1rem; }  /* [Estetica] Tres cifras de uso en una fila. */
 .account-stat {
   padding: .65rem .6rem;
   border: 1px solid var(--line);
@@ -808,7 +808,7 @@ body.auth-page {
 .detail-list dt { color: var(--muted); font-size: .76rem; font-weight: 700; }
 .detail-list dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 
-.timeline { display: grid; gap: .75rem; list-style: none; }  /* [25% Funcionalidades] Timeline del historial de accesos. */
+.timeline { display: grid; gap: .75rem; list-style: none; }  /* [Funcionalidades] Timeline del historial de accesos. */
 .timeline__item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -936,7 +936,7 @@ body.auth-page {
 .auth-footer a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: .2rem; }
 
 /* ===== Tableta ===== */
-@media (width >= 600px) {  /* [25% Responsive] A partir de 600 px se amplia el formulario. */
+@media (width >= 600px) {  /* [Responsive] A partir de 600 px se amplia el formulario. */
   .auth-header { padding-inline: 1.25rem; }
   .auth-header__link { font-size: .84rem; }
   .auth { padding: 1.25rem 1.5rem 3rem; }
@@ -954,7 +954,7 @@ body.auth-page {
 }
 
 /* ===== Escritorio ===== */
-@media (width > 800px) {  /* [25% Responsive] A partir de 800 px, dos columnas y cuenta completa. */
+@media (width > 800px) {  /* [Responsive] A partir de 800 px, dos columnas y cuenta completa. */
   .auth-header { padding: .8rem 2rem; }
   .auth {
     grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -982,15 +982,15 @@ body.auth-page {
 
 /* MAPA DE LA RUBRICA · MurciaGram2/auth.css
 ====================================================================
-25 % Estetica, usabilidad y responsive
+Estetica, usabilidad y responsive
   · Tokens: 8-19.
   · Estructura de autenticacion: 99-233.
   · Formularios: 286-430.
   · Cuenta: 677-835.
   · Breakpoints: 939 y 957.
-25 % Tecnologias y calidad tecnica
+Tecnologias y calidad tecnica
   · Grid para formularios y paneles; Flexbox para campos y botones.
-15 % Defensa y comprension
+Defensa y comprension
   · Relacionar estos estilos con design.md y con la galeria base.
 ====================================================================
 DEMO: redimensionar registro y cuenta; ensenar el foco dorado y los

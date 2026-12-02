@@ -30,7 +30,7 @@ MurciaGram es una **galería de inspiración visual** inspirada en Pinterest. Re
 
 Nació como un **proyecto académico de HTML5 y CSS3**, pero está pensado para que cualquiera pueda consultarlo: turistas, estudiantes, vecinos o curiosos que quieran hacerse una idea rápida de lo que ofrece la región.
 
-La galería sigue siendo estática, pero ahora incluye **cuentas de usuario**: registro, acceso, perfil e historial de accesos con Firebase Authentication y Cloud Firestore. No hay anuncios ni rastreadores de terceros.  <!-- [25% Tecnologias] Cuentas con Firebase Authentication y Firestore. -->
+La galería sigue siendo estática, pero ahora incluye **cuentas de usuario**: registro, acceso, perfil e historial de accesos con Firebase Authentication y Cloud Firestore. No hay anuncios ni rastreadores de terceros.  <!-- [Tecnologias] Cuentas con Firebase Authentication y Firestore. -->
 
 ---
 
@@ -57,9 +57,9 @@ La galería sigue siendo estática, pero ahora incluye **cuentas de usuario**: r
 | [`cuenta.html`](cuenta.html) | Ver el perfil, las cifras de uso y el historial de accesos. |
 | [`privacidad.html`](privacidad.html) | Política de privacidad completa: datos, finalidad, derechos y conservación. |
 
-- **Contraseñas:** las gestiona **Firebase Authentication**. MurciaGram nunca las guarda en Firestore ni en su propio almacenamiento.  <!-- [25% Funcionalidades] La contrasena la gestiona Firebase, no Firestore. -->
+- **Contraseñas:** las gestiona **Firebase Authentication**. MurciaGram nunca las guarda en Firestore ni en su propio almacenamiento.  <!-- [Funcionalidades] La contrasena la gestiona Firebase, no Firestore. -->
 - **Perfil e historial:** se guardan en Cloud Firestore bajo `usuarios/{uid}` y `usuarios/{uid}/accesos`, con reglas que solo permiten al propietario leer y crear sus datos.
-- **Modo demostración:** mientras `js/firebase-config.js` conserve los valores de ejemplo, la app funciona sin backend y guarda los datos solo en el navegador. La contraseña se protege con PBKDF2-SHA-256 y una sal aleatoria. El aviso amarillo de las páginas indica cuándo está activo.  <!-- [25% Defensa] Modo demo documentado con PBKDF2 y sal. -->
+- **Modo demostración:** mientras `js/firebase-config.js` conserve los valores de ejemplo, la app funciona sin backend y guarda los datos solo en el navegador. La contraseña se protege con PBKDF2-SHA-256 y una sal aleatoria. El aviso amarillo de las páginas indica cuándo está activo.  <!-- [Defensa] Modo demo documentado con PBKDF2 y sal. -->
 - **Para activar Firebase:** sigue [`GUIA-FIREBASE.md`](GUIA-FIREBASE.md). En cuanto pegues una configuración real, el modo demo se desactiva automáticamente.
 
 La política de privacidad incluye un correo de contacto de ejemplo (`privacidad@murciagram.es`) que **debe sustituirse antes de publicar** fuera del ámbito académico.
@@ -135,7 +135,7 @@ El proyecto cuida detalles que facilitan el uso a todo el mundo:
 - Botones de mostrar/ocultar contraseña con `aria-pressed` y etiqueta dinámica.
 - Respeto por la opción del sistema **“reducir movimiento”**.
 - Versión de impresión sin elementos decorativos.
-- Lighthouse: **100 en accesibilidad** en registro, acceso y cuenta.  <!-- [25% Usabilidad] Lighthouse 100 en accesibilidad. -->
+- Lighthouse: **100 en accesibilidad** en registro, acceso y cuenta.  <!-- [Usabilidad] Lighthouse 100 en accesibilidad. -->
 
 > El zoom del navegador está desactivado porque así lo pedía el enunciado académico. En una web real se recomendaría permitirlo.
 
@@ -149,7 +149,7 @@ MurciaGram se ha construido sin frameworks y con un enfoque artesanal, con estos
 - **CSS3 moderno**: Flexbox, CSS Grid, variables, `:has()`, `:checked`, transiciones con `cubic-bezier` y media queries con sintaxis de rangos.
 - **Diseño mobile-first**: la versión móvil es la base; tablet y escritorio se añaden con mejoras progresivas.
 - **JavaScript modular**: validación pura, utilidades de interfaz y una fachada de autenticación que funciona con Firebase o en modo demostración.
-- **Firebase Authentication + Cloud Firestore**, con reglas de seguridad, verificación de correo y registro de accesos.  <!-- [25% Tecnologias] Firebase Auth y Firestore en la lista de tecnologias. -->
+- **Firebase Authentication + Cloud Firestore**, con reglas de seguridad, verificación de correo y registro de accesos.  <!-- [Tecnologias] Firebase Auth y Firestore en la lista de tecnologias. -->
 - **Privacidad desde el diseño**: minimización de datos, consentimiento versionado y política RGPD/LOPDGDD.
 - **Imágenes responsive** con `<picture>`, versiones de 400 px y 1000 px, y carga diferida.
 - **Estilos de impresión** para obtener una página limpia en papel.
@@ -246,17 +246,17 @@ El repositorio `SandraBerna06/MurciaGram2` es público. Para que GitHub Pages si
 
 <!-- MAPA DE LA RUBRICA · MurciaGram2/README.md
 ====================================================================
-10 % GitHub y documentacion
+GitHub y documentacion
   · Este README, design.md, MEMORIA.md, GUIA-FIREBASE.md,
     PRUEBAS.md y PROMPTS.md.
   · Capturas en docs/capturas y auditorias en docs/informes.
   · Tabla de estado del backend: 67-74.
-25 % Funcionalidades y requisitos
+Funcionalidades y requisitos
   · Paginas de registro, login, cuenta y privacidad: 53-58.
   · Modo demo y PBKDF2: 62.
-25 % Tecnologias y calidad tecnica
+Tecnologias y calidad tecnica
   · Firebase Authentication y Cloud Firestore: 33 y 152.
-15 % Defensa y comprension
+Defensa y comprension
   · Usar la tabla de estado para no prometer mas de lo que hay.
   · Tener preparado un prompt aceptado, uno modificado y uno
     rechazado de PROMPTS.md.

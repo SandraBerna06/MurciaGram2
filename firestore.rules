@@ -14,13 +14,13 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function esPropietario(uid) {  // [25% Defensa] Solo el propietario del uid puede leer y escribir.
+    function esPropietario(uid) {  // [Defensa] Solo el propietario del uid puede leer y escribir.
       return request.auth != null
         && request.auth.uid == uid
         && request.auth.token.email != null;
     }
 
-    function perfilValido() {  // [25% Defensa] Validacion de campos y tipos en el servidor.
+    function perfilValido() {  // [Defensa] Validacion de campos y tipos en el servidor.
       return request.resource.data.keys().hasOnly([
           'nombre', 'apellidos', 'email', 'fechaNacimiento', 'telefono',
           'direccion', 'comunicaciones', 'consentimiento',
@@ -74,7 +74,7 @@ service cloud.firestore {
         && request.resource.data.ultimoAcceso == request.time;
     }
 
-    function actualizacionValida() {  // [25% Defensa] En una actualizacion solo cambian campos permitidos.
+    function actualizacionValida() {  // [Defensa] En una actualizacion solo cambian campos permitidos.
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'telefono', 'direccion', 'comunicaciones', 'actualizadoEn', 'ultimoAcceso'
         ])
@@ -106,7 +106,7 @@ service cloud.firestore {
 
     // Perfil del usuario. El correo es el identificador y no se puede cambiar
     // desde el perfil: se modifica desde Firebase Authentication.
-    match /usuarios/{uid} {  // [25% Funcionalidades] Perfil: get, create y update del dueno; list y delete prohibidos.
+    match /usuarios/{uid} {  // [Funcionalidades] Perfil: get, create y update del dueno; list y delete prohibidos.
       allow get: if esPropietario(uid);
       allow list: if false;
       allow create: if esPropietario(uid) && perfilValido();
@@ -115,7 +115,7 @@ service cloud.firestore {
     }
 
     // Historial de accesos: solo se añaden registros propios e inmutables.
-    match /usuarios/{uid}/accesos/{accesoId} {  // [25% Funcionalidades] Accesos: solo crear los propios y nunca editar.
+    match /usuarios/{uid}/accesos/{accesoId} {  // [Funcionalidades] Accesos: solo crear los propios y nunca editar.
       allow read: if esPropietario(uid);
       allow create: if esPropietario(uid)
         && request.resource.data.keys().hasOnly(['tipo', 'fecha', 'userAgent'])
@@ -127,25 +127,25 @@ service cloud.firestore {
     }
 
     // Denegación explícita del resto de rutas.
-    match /{document=**} {  // [25% Defensa] Todo lo no permitido se deniega explicitamente.
+    match /{document=**} {  // [Defensa] Todo lo no permitido se deniega explicitamente.
       allow read, write: if false;
     }
   }
 }
 
 // MAPA DE LA RUBRICA · MurciaGram2/firestore.rules
-====================================================================
-25 % Funcionalidades y requisitos
-  · Perfil del usuario: 109-115.
-  · Historial inmutable: 118-127.
-  · Denegacion por defecto: 130-132.
-25 % Tecnologias y calidad tecnica
-  · Funciones reutilizables: esPropietario 17-21,
-    perfilValido 23-75, actualizacionValida 77-105.
-  · Validacion de tipos, longitudes y expresiones regulares.
-15 % Defensa y comprension
-  · Explicar por que la seguridad no depende del frontend.
-  · Ensenar que la contrasena nunca aparece en Firestore.
-====================================================================
-PUBLICAR: firebase deploy --only firestore:rules
-o pegar este archivo en Firestore > Reglas de la consola.
+// ====================================================================
+// Funcionalidades y requisitos
+//   · Perfil del usuario: 109-115.
+//   · Historial inmutable: 118-127.
+//   · Denegacion por defecto: 130-132.
+// Tecnologias y calidad tecnica
+//   · Funciones reutilizables: esPropietario 17-21,
+//     perfilValido 23-75, actualizacionValida 77-105.
+//   · Validacion de tipos, longitudes y expresiones regulares.
+// Defensa y comprension
+//   · Explicar por que la seguridad no depende del frontend.
+//   · Ensenar que la contrasena nunca aparece en Firestore.
+// ====================================================================
+// PUBLICAR: firebase deploy --only firestore:rules
+// o pegar este archivo en Firestore > Reglas de la consola.

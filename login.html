@@ -63,7 +63,7 @@
           <p class="auth-card__lead">Accede con el correo y la contraseña que usaste al registrarte.</p>
         </header>
 
-        <div class="notice notice--demo" data-demo-banner hidden>  <!-- [25% Defensa] Aviso de modo demo tambien en el login. -->
+        <div class="notice notice--demo" data-demo-banner hidden>  <!-- [Defensa] Aviso de modo demo tambien en el login. -->
           <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
           <div>
             <strong>Modo demostración</strong>
@@ -73,7 +73,7 @@
 
         <div class="form-alert" id="form-status" role="alert" tabindex="-1" hidden></div>
 
-        <form id="form-login" novalidate autocomplete="on">  <!-- [25% Funcionalidades] Formulario de acceso con novalidate. -->
+        <form id="form-login" novalidate autocomplete="on">  <!-- [Funcionalidades] Formulario de acceso con novalidate. -->
           <div class="form-grid">
             <div class="field">
               <label for="email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
@@ -88,7 +88,7 @@
               <label for="password">Contraseña <span class="req" aria-hidden="true">*</span></label>
               <div class="field__control">
                 <svg class="icon field__icon" aria-hidden="true"><use href="#i-lock"/></svg>
-                <input class="input input--icon input--password" id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" maxlength="64" required aria-describedby="password-error">  <!-- [25% Funcionalidades] Contrasena con autocomplete current-password. -->
+                <input class="input input--icon input--password" id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" maxlength="64" required aria-describedby="password-error">  <!-- [Funcionalidades] Contrasena con autocomplete current-password. -->
                 <button class="password-toggle" type="button" data-toggle-password="password" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
                   <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
                 </button>
@@ -98,10 +98,10 @@
 
             <div class="form-row--between">
               <label class="check check--compact">
-                <input id="recordar" name="recordar" type="checkbox">  <!-- [25% Funcionalidades] Mantener la sesion en el dispositivo. -->
+                <input id="recordar" name="recordar" type="checkbox">  <!-- [Funcionalidades] Mantener la sesion en el dispositivo. -->
                 <span>Mantener la sesión en este dispositivo</span>
               </label>
-              <button class="link-button" id="btn-olvide" type="button">¿Olvidaste tu contraseña?</button>  <!-- [25% Funcionalidades] Recuperar contrasena con dialogo nativo. -->
+              <button class="link-button" id="btn-olvide" type="button">¿Olvidaste tu contraseña?</button>  <!-- [Funcionalidades] Recuperar contrasena con dialogo nativo. -->
             </div>
 
             <button class="btn-auth" id="btn-login" type="submit">
@@ -122,7 +122,7 @@
     </section>
   </main>
 
-  <dialog class="auth-dialog" id="dialog-reset" aria-labelledby="reset-title">  <!-- [25% Tecnologias] dialog nativo para el restablecimiento. -->
+  <dialog class="auth-dialog" id="dialog-reset" aria-labelledby="reset-title">  <!-- [Tecnologias] dialog nativo para el restablecimiento. -->
     <form class="auth-dialog__form" id="form-reset" novalidate>
       <button class="auth-dialog__close" id="btn-cerrar-reset" type="button" aria-label="Cerrar el diálogo">×</button>
       <p class="eyebrow">Recuperar acceso</p>
@@ -161,23 +161,23 @@
     </div>
   </footer>
 
-  <script type="module" src="js/login.js"></script>  <!-- [25% Tecnologias] Modulo ES de login. -->
+  <script type="module" src="js/login.js"></script>  <!-- [Tecnologias] Modulo ES de login. -->
 </body>
 </html>
 
 <!-- MAPA DE LA RUBRICA · MurciaGram2/login.html
 ====================================================================
-25 % Tecnologias y calidad tecnica
+Tecnologias y calidad tecnica
   · HTML semantico y dialog nativo: 125.
   · Modulo ES: 164.
-25 % Funcionalidades y requisitos
+Funcionalidades y requisitos
   · Login: 76-112.
   · Mostrar u ocultar contrasena: 91-94.
   · Persistencia: 101-103.
   · Restablecimiento: 104 y 125-149.
-25 % Estetica, usabilidad y responsive
+Estetica, usabilidad y responsive
   · Errores accesibles y autofocus gestionado en login.js.
-15 % Defensa y comprension
+Defensa y comprension
   · Ensenar que no se revela si un correo existe (147).
 ====================================================================
 DEMO: login incorrecto -> error traducido -> olvidaste tu contrasena ->

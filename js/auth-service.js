@@ -26,16 +26,16 @@ const VERSION_FIREBASE = "10.12.2";
 const BASE_CDN = `https://www.gstatic.com/firebasejs/${VERSION_FIREBASE}`;
 const CLAVE_USUARIOS_DEMO = "murciagram.demo.usuarios.v1";
 const CLAVE_SESION_DEMO = "murciagram.demo.sesion.v1";
-const ITERACIONES_PBKDF2 = 120000;  // [25% Funcionalidades] 120.000 iteraciones de PBKDF2-SHA-256 en modo demo.
+const ITERACIONES_PBKDF2 = 120000;  // [Funcionalidades] 120.000 iteraciones de PBKDF2-SHA-256 en modo demo.
 const VERSION_CONSENTIMIENTO = "1.0";
 const MAX_ACCESOS_DEMO = 20;
 
-export const MODO = isFirebaseConfigured ? "firebase" : "demo";  // [25% Defensa] Fachada: una sola API con dos implementaciones.
+export const MODO = isFirebaseConfigured ? "firebase" : "demo";  // [Defensa] Fachada: una sola API con dos implementaciones.
 export const ES_DEMO = MODO === "demo";
 
 let promesaFirebase = null;
 
-function cargarFirebase() {  // [25% Tecnologias] Carga diferida de Firebase solo si hay configuracion real.
+function cargarFirebase() {  // [Tecnologias] Carga diferida de Firebase solo si hay configuracion real.
   if (!isFirebaseConfigured) return Promise.resolve(null);
   if (!promesaFirebase) {
     promesaFirebase = (async () => {
@@ -106,7 +106,7 @@ function base64ABytes(base64) {
   return bytes;
 }
 
-async function hashPassword(password, saltBase64) {  // [25% Funcionalidades] La contrasena nunca se guarda en claro: se deriva un hash.
+async function hashPassword(password, saltBase64) {  // [Funcionalidades] La contrasena nunca se guarda en claro: se deriva un hash.
   if (!globalThis.crypto?.subtle) {
     throw crearError(
       "demo/crypto",
@@ -207,7 +207,7 @@ function datosPerfil(datos) {
    Implementación del modo demostración
    ============================================================ */
 
-async function demoRegistrar(datos) {  // [25% Funcionalidades] Registro demo con sal aleatoria y hash PBKDF2.
+async function demoRegistrar(datos) {  // [Funcionalidades] Registro demo con sal aleatoria y hash PBKDF2.
   await esperar(550);
   const usuarios = leerUsuariosDemo();
   const email = normalizarEmail(datos.email);
@@ -216,7 +216,7 @@ async function demoRegistrar(datos) {  // [25% Funcionalidades] Registro demo co
     throw crearError("demo/duplicado", "Ya existe una cuenta de demostración con ese correo.");
   }
 
-  const salt = bytesABase64(globalThis.crypto.getRandomValues(new Uint8Array(16)));  // [25% Funcionalidades] Sal de 16 bytes generada con crypto.getRandomValues.
+  const salt = bytesABase64(globalThis.crypto.getRandomValues(new Uint8Array(16)));  // [Funcionalidades] Sal de 16 bytes generada con crypto.getRandomValues.
   const passwordHash = await hashPassword(datos.password, salt);
   const uid = `demo_${idAleatorio()}`;
   const fecha = ahoraISO();
@@ -248,7 +248,7 @@ async function demoRegistrar(datos) {  // [25% Funcionalidades] Registro demo co
   return { user: perfilDemoPublico(usuario) };
 }
 
-async function demoIniciarSesion({ email, password, recordar }) {  // [25% Funcionalidades] Login demo: compara el hash, nunca la contrasena.
+async function demoIniciarSesion({ email, password, recordar }) {  // [Funcionalidades] Login demo: compara el hash, nunca la contrasena.
   await esperar(500);
   const usuarios = leerUsuariosDemo();
   const usuario = Object.values(usuarios).find(
@@ -323,14 +323,14 @@ async function registrarAccesoFirebase(fb, uid, tipo) {
   }
 }
 
-async function firebaseRegistrar(datos) {  // [25% Tecnologias] Registro real con Firebase Authentication.
+async function firebaseRegistrar(datos) {  // [Tecnologias] Registro real con Firebase Authentication.
   const fb = await firebaseActual();
   const { createUserWithEmailAndPassword, updateProfile, sendEmailVerification } = fb.authMod;
   const { doc, setDoc, serverTimestamp } = fb.fsMod;
 
   let credencial;
   try {
-    credencial = await createUserWithEmailAndPassword(fb.auth, datos.email, datos.password);  // [25% Tecnologias] createUserWithEmailAndPassword.
+    credencial = await createUserWithEmailAndPassword(fb.auth, datos.email, datos.password);  // [Tecnologias] createUserWithEmailAndPassword.
   } catch (error) {
     // Normaliza errores antiguos y nuevos de Firebase Auth.
     if (error?.code === "auth/invalid-login-credentials") error.code = "auth/invalid-credential";
@@ -343,7 +343,7 @@ async function firebaseRegistrar(datos) {  // [25% Tecnologias] Registro real co
       displayName: `${base.nombre} ${base.apellidos}`.trim(),
     });
 
-    await setDoc(doc(fb.db, COLECCION_USUARIOS, credencial.user.uid), {  // [25% Funcionalidades] Perfil en usuarios/{uid} de Firestore.
+    await setDoc(doc(fb.db, COLECCION_USUARIOS, credencial.user.uid), {  // [Funcionalidades] Perfil en usuarios/{uid} de Firestore.
       ...base,
       consentimiento: {
         aceptado: true,
@@ -355,10 +355,10 @@ async function firebaseRegistrar(datos) {  // [25% Tecnologias] Registro real co
       ultimoAcceso: serverTimestamp(),
     });
 
-    await registrarAccesoFirebase(fb, credencial.user.uid, "registro");  // [25% Funcionalidades] Primer acceso del historial.
+    await registrarAccesoFirebase(fb, credencial.user.uid, "registro");  // [Funcionalidades] Primer acceso del historial.
 
     // Un fallo al enviar la verificación no invalida la cuenta creada.
-    sendEmailVerification(credencial.user).catch((error) => {  // [25% Funcionalidades] Verificacion de correo sin bloquear el registro.
+    sendEmailVerification(credencial.user).catch((error) => {  // [Funcionalidades] Verificacion de correo sin bloquear el registro.
       console.warn("[MurciaGram] No se pudo enviar la verificación:", error?.code || error);
     });
 
@@ -372,7 +372,7 @@ async function firebaseRegistrar(datos) {  // [25% Tecnologias] Registro real co
   }
 }
 
-async function firebaseIniciarSesion({ email, password, recordar }) {  // [25% Funcionalidades] Login real con persistencia y ultimo acceso.
+async function firebaseIniciarSesion({ email, password, recordar }) {  // [Funcionalidades] Login real con persistencia y ultimo acceso.
   const fb = await firebaseActual();
   const {
     setPersistence,
@@ -382,7 +382,7 @@ async function firebaseIniciarSesion({ email, password, recordar }) {  // [25% F
   } = fb.authMod;
   const { doc, updateDoc, serverTimestamp } = fb.fsMod;
 
-  await setPersistence(  // [25% Funcionalidades] Mantener sesion usa localStorage; si no, sesion de pestana.
+  await setPersistence(  // [Funcionalidades] Mantener sesion usa localStorage; si no, sesion de pestana.
     fb.auth,
     recordar ? browserLocalPersistence : browserSessionPersistence,
   );
@@ -405,11 +405,11 @@ async function firebaseIniciarSesion({ email, password, recordar }) {  // [25% F
    API pública
    ============================================================ */
 
-export async function registrar(datos) {  // [25% Defensa] Punto unico de entrada: demo o Firebase segun MODO.
+export async function registrar(datos) {  // [Defensa] Punto unico de entrada: demo o Firebase segun MODO.
   return ES_DEMO ? demoRegistrar(datos) : firebaseRegistrar(datos);
 }
 
-export async function iniciarSesion({ email, password, recordar = false }) {  // [25% Funcionalidades] Inicio de sesion de la API publica.
+export async function iniciarSesion({ email, password, recordar = false }) {  // [Funcionalidades] Inicio de sesion de la API publica.
   return ES_DEMO
     ? demoIniciarSesion({ email, password, recordar })
     : firebaseIniciarSesion({ email, password, recordar });
@@ -455,7 +455,7 @@ export async function obtenerPerfil(uid) {
   return instantanea.exists() ? { uid: instantanea.id, ...instantanea.data() } : null;
 }
 
-export async function obtenerAccesos(uid) {  // [25% Funcionalidades] Historial: ultimos 10 accesos ordenados por fecha.
+export async function obtenerAccesos(uid) {  // [Funcionalidades] Historial: ultimos 10 accesos ordenados por fecha.
   if (!uid) return [];
   if (ES_DEMO) {
     const usuario = leerUsuariosDemo()[uid];
@@ -509,7 +509,7 @@ export async function solicitarRestablecimiento(email) {
    Traducción de errores para la interfaz
    ============================================================ */
 
-export function traducirErrorAuth(error) {  // [25% Usabilidad] Errores de Firebase traducidos y asociados a un campo.
+export function traducirErrorAuth(error) {  // [Usabilidad] Errores de Firebase traducidos y asociados a un campo.
   const codigo = String(error?.code || "");
   const generico = {
     mensaje: "No se pudo completar la operación. Inténtalo de nuevo en unos minutos.",
@@ -611,24 +611,24 @@ export function traducirErrorAuth(error) {  // [25% Usabilidad] Errores de Fireb
 }
 
 // MAPA DE LA RUBRICA · MurciaGram2/js/auth-service.js
-====================================================================
-25 % Tecnologias y calidad tecnica
-  · Modulos ES y dependencias: 16-23.
-  · Carga diferida de Firebase: 38-68.
-  · Implementacion Firebase: 282-402.
-  · API publica: 408-505.
-25 % Funcionalidades y requisitos
-  · Registro demo: 210-249. Login demo: 251-276.
-  · Registro Firebase: 326-373.
-  · Login Firebase: 375-402.
-  · Historial: 458-473.
-  · Seguridad de la contrasena: 109-135.
-  · Errores traducidos: 512-611.
-25 % Estetica, usabilidad y responsive
-  · Avisos y estados de carga se gestionan en ui.js.
-15 % Defensa y comprension
-  · Explicar MODO (33): la interfaz no sabe si hay demo o Firebase.
-  · Explicar por que PBKDF2 no es lo mismo que cifrar.
-====================================================================
-DEMO: registrate en modo demo -> Application > localStorage ->
-ensena passwordHash y salt -> login incorrecto -> cuenta e historial.
+// ====================================================================
+// Tecnologias y calidad tecnica
+//   · Modulos ES y dependencias: 16-23.
+//   · Carga diferida de Firebase: 38-68.
+//   · Implementacion Firebase: 282-402.
+//   · API publica: 408-505.
+// Funcionalidades y requisitos
+//   · Registro demo: 210-249. Login demo: 251-276.
+//   · Registro Firebase: 326-373.
+//   · Login Firebase: 375-402.
+//   · Historial: 458-473.
+//   · Seguridad de la contrasena: 109-135.
+//   · Errores traducidos: 512-611.
+// Estetica, usabilidad y responsive
+//   · Avisos y estados de carga se gestionan en ui.js.
+// Defensa y comprension
+//   · Explicar MODO (33): la interfaz no sabe si hay demo o Firebase.
+//   · Explicar por que PBKDF2 no es lo mismo que cifrar.
+// ====================================================================
+// DEMO: registrate en modo demo -> Application > localStorage ->
+// ensena passwordHash y salt -> login incorrecto -> cuenta e historial.

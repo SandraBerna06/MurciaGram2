@@ -14,7 +14,7 @@ function contenedorDe(input) {
 }
 
 /** Marca un campo como inválido y escribe el mensaje bajo el control. */
-export function mostrarErrorCampo(input, mensaje) {  // [25% Usabilidad] Error de campo con aria-invalid y mensaje asociado.
+export function mostrarErrorCampo(input, mensaje) {  // [Usabilidad] Error de campo con aria-invalid y mensaje asociado.
   const contenedor = contenedorDe(input);
   if (!contenedor) return;
   contenedor.classList.add("is-invalid");
@@ -41,7 +41,7 @@ export function limpiarErrorCampo(input, marcarValido = false) {
  * Valida un control con una función (valor) => mensaje.
  * Devuelve true si es válido.
  */
-export function validarCampo(input, validador, opciones = {}) {  // [25% Funcionalidades] validarCampo unifica validacion y pintado del error.
+export function validarCampo(input, validador, opciones = {}) {  // [Funcionalidades] validarCampo unifica validacion y pintado del error.
   const mensaje = validador(input.value, input);
   if (mensaje) {
     mostrarErrorCampo(input, mensaje);
@@ -53,7 +53,7 @@ export function validarCampo(input, validador, opciones = {}) {  // [25% Funcion
 }
 
 /** Lleva el foco al primer control inválido del formulario. */
-export function enfocarPrimerError(formulario) {  // [25% Usabilidad] Foco en el primer campo invalido.
+export function enfocarPrimerError(formulario) {  // [Usabilidad] Foco en el primer campo invalido.
   const invalido = formulario.querySelector(
     ".is-invalid input, .is-invalid select, .is-invalid textarea, [aria-invalid='true']",
   );
@@ -64,7 +64,7 @@ export function enfocarPrimerError(formulario) {  // [25% Usabilidad] Foco en el
 }
 
 /** Muestra un aviso global dentro de un contenedor con role="alert". */
-export function mostrarAlerta(elemento, tipo, mensaje, titulo = "") {  // [25% Usabilidad] Alertas con role=alert para lectores de pantalla.
+export function mostrarAlerta(elemento, tipo, mensaje, titulo = "") {  // [Usabilidad] Alertas con role=alert para lectores de pantalla.
   if (!elemento) return;
   const icono = ICONOS[tipo] ?? ICONOS.info;
   elemento.hidden = false;
@@ -98,7 +98,7 @@ export function ocultarAlerta(elemento) {
 }
 
 /** Cambia el botón a estado de carga y lo restaura al terminar. */
-export function ponerCargando(boton, cargando, texto = "Procesando…") {  // [25% Usabilidad] Estado de carga del boton con aria-busy.
+export function ponerCargando(boton, cargando, texto = "Procesando…") {  // [Usabilidad] Estado de carga del boton con aria-busy.
   if (!boton) return;
   if (cargando) {
     boton.dataset.htmlOriginal = boton.innerHTML;
@@ -120,7 +120,7 @@ export function ponerCargando(boton, cargando, texto = "Procesando…") {  // [2
 }
 
 /** Añade el comportamiento de mostrar/ocultar a un botón y su input. */
-export function configurarTogglePassword(boton, input) {  // [25% Funcionalidades] Mostrar u ocultar contrasena con aria-pressed.
+export function configurarTogglePassword(boton, input) {  // [Funcionalidades] Mostrar u ocultar contrasena con aria-pressed.
   if (!boton || !input) return;
   const actualizar = (visible) => {
     input.type = visible ? "text" : "password";
@@ -144,7 +144,7 @@ export function configurarTogglePassword(boton, input) {  // [25% Funcionalidade
 }
 
 /** Actualiza barras, etiqueta y lista de requisitos de la contraseña. */
-export function actualizarIndicadoresPassword(input, { strength, label, rules } = {}) {  // [25% Funcionalidades] Barras y reglas de fortaleza en vivo.
+export function actualizarIndicadoresPassword(input, { strength, label, rules } = {}) {  // [Funcionalidades] Barras y reglas de fortaleza en vivo.
   const valor = String(input?.value ?? "");
   if (strength) {
     const score = puntuarPasswordLocal(valor);
@@ -196,7 +196,7 @@ function etiquetaFortalezaLocal(score) {
 }
 
 /** Muestra u oculta los avisos de modo demostración. */
-export function aplicarModoDemo(esDemo) {  // [10% Docs] Aviso de modo demo visible en las paginas.
+export function aplicarModoDemo(esDemo) {  // [Docs] Aviso de modo demo visible en las paginas.
   document.querySelectorAll("[data-demo-banner]").forEach((elemento) => {
     elemento.hidden = !esDemo;
   });
@@ -244,18 +244,18 @@ export function actualizarAnio() {
 }
 
 // MAPA DE LA RUBRICA · MurciaGram2/js/ui.js
-====================================================================
-25 % Estetica, usabilidad y responsive
-  · Errores accesibles: 17-64.
-  · Alertas: 67-99.
-  · Carga: 101-120.
-  · Foco: 56-65.
-25 % Funcionalidades y requisitos
-  · Mostrar u ocultar contrasena: 123-145.
-  · Fortaleza: 147-197.
-  · Modo demo: 199-210.
-15 % Defensa y comprension
-  · Ensenar en vivo el boton del ojo y el aria-pressed cambiando.
-====================================================================
-DEMO: en login, pulsa el ojo y ensena en DevTools como cambia
-type=password a type=text y aria-pressed de false a true.
+// ====================================================================
+// Estetica, usabilidad y responsive
+//   · Errores accesibles: 17-64.
+//   · Alertas: 67-99.
+//   · Carga: 101-120.
+//   · Foco: 56-65.
+// Funcionalidades y requisitos
+//   · Mostrar u ocultar contrasena: 123-145.
+//   · Fortaleza: 147-197.
+//   · Modo demo: 199-210.
+// Defensa y comprension
+//   · Ensenar en vivo el boton del ojo y el aria-pressed cambiando.
+// ====================================================================
+// DEMO: en login, pulsa el ojo y ensena en DevTools como cambia
+// type=password a type=text y aria-pressed de false a true.

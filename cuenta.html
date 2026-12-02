@@ -48,13 +48,13 @@
       <div class="avatar" data-user-initials aria-hidden="true">MG</div>
       <div class="account-hero__body">
         <p class="eyebrow">Mi cuenta</p>
-        <h1 id="account-title" data-user-name>Tu cuenta</h1>  <!-- [25% Funcionalidades] Nombre del perfil rellenado desde Firestore o demo. -->
+        <h1 id="account-title" data-user-name>Tu cuenta</h1>  <!-- [Funcionalidades] Nombre del perfil rellenado desde Firestore o demo. -->
         <p class="account-hero__email" data-user-email>—</p>
         <div class="account-hero__badges">
-          <span class="badge badge--ok" data-modo-firebase hidden>  <!-- [25% Defensa] Badge Firebase Auth cuando hay configuracion real. -->
+          <span class="badge badge--ok" data-modo-firebase hidden>  <!-- [Defensa] Badge Firebase Auth cuando hay configuracion real. -->
             <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Firebase Auth
           </span>
-          <span class="badge badge--pending" data-modo-demo hidden>  <!-- [25% Defensa] Badge de modo demostracion cuando no la hay. -->
+          <span class="badge badge--pending" data-modo-demo hidden>  <!-- [Defensa] Badge de modo demostracion cuando no la hay. -->
             <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Modo demostración
           </span>
           <span class="badge" id="badge-verificacion" hidden></span>
@@ -121,7 +121,7 @@
           </div>
         </section>
 
-        <section class="panel panel--wide" aria-labelledby="access-title">  <!-- [25% Funcionalidades] Historial de accesos en una lista temporal. -->
+        <section class="panel panel--wide" aria-labelledby="access-title">  <!-- [Funcionalidades] Historial de accesos en una lista temporal. -->
           <h2 id="access-title">
             <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
             Historial de accesos
@@ -135,7 +135,7 @@
       </div>
 
       <div class="account-actions">
-        <button class="btn-auth" type="button" data-logout>  <!-- [25% Funcionalidades] Cerrar sesion. -->
+        <button class="btn-auth" type="button" data-logout>  <!-- [Funcionalidades] Cerrar sesion. -->
           <svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>
           Cerrar sesión
         </button>
@@ -166,13 +166,13 @@
 
 <!-- MAPA DE LA RUBRICA · MurciaGram2/cuenta.html
 ====================================================================
-25 % Funcionalidades y requisitos
+Funcionalidades y requisitos
   · Perfil: 47-103.
   · Seguridad y privacidad: 105-122.
   · Historial de accesos: 124-134.
   · Cerrar sesion: 137-146.
-25 % Estetica, usabilidad y responsive
+Estetica, usabilidad y responsive
   · Rejilla de cuenta y timeline definidos en auth.css:677-835.
-15 % Defensa y comprension
+Defensa y comprension
   · Ensenar que el badge cambia solo segun MODO: no hay dos
     versiones de la pagina. -->
