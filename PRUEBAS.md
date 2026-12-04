@@ -265,7 +265,7 @@ Ejecutadas el 4 de diciembre de 2026 contra el proyecto `murciagram-fa02c`, prim
 | Correo de verificación | ✅ Se envía; la cuenta figura como «Correo sin verificar» hasta abrirlo |
 | Recuperación de contraseña | ⏳ Pendiente de probar con un correo real |
 
-La cuenta de prueba usada fue `prueba.firebase@murciagram.es`. Puede eliminarse desde **Firebase Console → Authentication → Users** cuando ya no haga falta.
+La cuenta de prueba usada fue `prueba.firebase@murciagram.es`. Su cuenta de Authentication se eliminó al terminar las pruebas; el perfil y los accesos de Firestore se limpian desde **Firebase Console → Firestore Database**.
 
 ---
 
