@@ -206,14 +206,15 @@ bash scripts/optimize-images.sh
 
 ---
 
-## Preparado para la fase JavaScript
+## Interacción JavaScript
 
-El HTML y el CSS ya incluyen los ganchos necesarios para una futura capa de interacción:
+El HTML y el CSS incluyen los ganchos necesarios y `js/galeria.js` los activa:
 
 - Cada tarjeta tiene `data-municipio` y un botón `.like[data-like]` con `aria-pressed`.
-- `.like[aria-pressed="true"]` ya rellena el corazón.
-- `.card.is-liked { order: -1 }` permite subir la tarjeta al principio de la galería Flexbox.
-- El estado guardado ya funciona sin JavaScript mediante `:has(.toggle:checked)`.
+- Al pulsar el botón, `js/galeria.js` alterna `aria-pressed` y aplica `.card.is-liked`.
+- `.like[aria-pressed="true"]` rellena el corazón en rojo y `.card.is-liked { order: -1 }` sube la tarjeta al principio de la galería.
+- El estado de los *me gusta* se guarda en `localStorage` (`murciagram.likes.v1`).
+- El botón **Guardar en mi ruta** funciona sin JavaScript mediante `:has(.toggle:checked)`.
 - Las tarjetas y los botones tienen clases estables y `id` únicos por municipio.
 
 ---

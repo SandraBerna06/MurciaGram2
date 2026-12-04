@@ -44,7 +44,7 @@ La galería sigue siendo estática, pero ahora incluye **cuentas de usuario**: r
 - **Consultar desde cualquier dispositivo:** móvil, tablet u ordenador, con un diseño que se adapta.
 - **Imprimir la página** y llevarte una versión limpia en papel, sin menús ni botones.
 
-> Los botones de *me gusta* y de guardar son **visuales**: funcionan con CSS, sin JavaScript, y no se guardan al cerrar la página. La idea es que sirvan de base para una futura versión interactiva.
+> El botón de *me gusta* ya es interactivo: al pulsarlo el corazón se rellena en rojo, la tarjeta sube al principio y el estado queda guardado en este navegador. El botón **Guardar en mi ruta** sigue siendo visual (CSS) y no se conserva al cerrar la página.
 
 ---
 
