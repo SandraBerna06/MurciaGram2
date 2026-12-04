@@ -17,12 +17,12 @@
  */
 
 export const firebaseConfig = {  // [Tecnologias] Configuracion publica de Firebase. Aqui se pega la real.
-  apiKey: "PEGA_AQUI_TU_API_KEY",  // [Tecnologias] Placeholder: mientras siga aqui, MODO sera demo.
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.firebasestorage.app",
-  messagingSenderId: "TU_SENDER_ID",
-  appId: "TU_APP_ID",
+  apiKey: "AIzaSyCc4CrtsiQfbQ70KLVVJWEntC544ZqN-rc",
+  authDomain: "murciagram-fa02c.firebaseapp.com",
+  projectId: "murciagram-fa02c",
+  storageBucket: "murciagram-fa02c.firebasestorage.app",
+  messagingSenderId: "830488965410",
+  appId: "1:830488965410:web:13a4001b68c8f114a6f57b",
 };
 
 const VALORES_DE_EJEMPLO = new Set([
@@ -57,6 +57,6 @@ export const MAX_ACCESOS_VISIBLES = 10;  // [Funcionalidades] Se muestran los 10
 //   · Explicar por que la config web puede ser publica y donde esta
 //     la seguridad real.
 // ====================================================================
-// ESTADO ACTUAL: los valores 20-25 son de ejemplo. Para activar
-// Firebase sigue GUIA-FIREBASE.md y anade sandraberna06.github.io a
-// los dominios autorizados de Authentication.
+// ESTADO ACTUAL: configuración real del proyecto murciagram-fa02c.
+// Recuerda mantener sandraberna06.github.io en los dominios autorizados
+// de Authentication y publicar las reglas de firestore.rules.
