@@ -2,10 +2,10 @@
 
 Registro de las pruebas realizadas sobre el sistema de cuentas. El objetivo es que cualquiera pueda **repetir** lo que aquí se afirma y comprobar el resultado.
 
-- **Fecha de la campaña:** 16 de noviembre de 2026.
+- **Fecha de la campaña:** 16 de noviembre de 2026 (modo demostración) y 4 de diciembre de 2026 (Firebase real).
 - **Entorno:** Windows 11, Chrome 157.0.8103.78, Node.js 22.17.0.
-- **Servidor local:** `http://127.0.0.1:4173` (servidor estático propio; también vale `npx serve .`).
-- **Backend probado:** modo demostración local. El modo Firebase real queda pendiente de que se pegue una configuración válida; los pasos están en `GUIA-FIREBASE.md`.
+- **Servidor local:** `http://127.0.0.1:4173` (servidor estático propio; también vale `npx serve .`) y `http://localhost:4321` para la prueba con Firebase.
+- **Backend probado:** modo demostración local y **Firebase real** (`murciagram-fa02c`) en local y en GitHub Pages.
 
 ---
 
@@ -250,20 +250,22 @@ Capturas reales en `docs/capturas/`:
 
 ---
 
-## 6. Pruebas pendientes de Firebase real
+## 6. Pruebas con Firebase real
 
-No se han podido ejecutar de extremo a extremo porque el proyecto no dispone de un proyecto Firebase con credenciales reales. Quedan preparadas y documentadas en `GUIA-FIREBASE.md`:
+Ejecutadas el 4 de diciembre de 2026 contra el proyecto `murciagram-fa02c`, primero en local y después en la web publicada:
 
-| Prueba | Cuándo se podrá hacer |
+| Prueba | Resultado |
 | --- | --- |
-| Alta real con correo y contraseña | Al pegar `firebaseConfig` real |
-| Documento `usuarios/{uid}` en Firestore | Tras publicar las reglas |
-| Registro `accesos` tras alta y login | Tras crear la base de datos |
-| Rechazo de lectura de perfiles ajenos | Con dos cuentas reales |
-| Correo de verificación | Con Authentication configurado |
-| Recuperación de contraseña | Con plantilla de correo y dominio autorizado |
+| Aviso de modo demostración oculto | ✅ No aparece con la configuración real |
+| Alta real con correo y contraseña | ✅ Cuenta creada desde `registro.html` |
+| Perfil en `usuarios/{uid}` | ✅ Nombre y correo visibles tras volver a iniciar sesión |
+| Registro de `accesos` tras alta y login | ✅ La cuenta muestra 3 accesos recientes |
+| Cierre de sesión | ✅ Vuelve a la galería y elimina la sesión |
+| Login posterior con la misma cuenta | ✅ Correcto en local y en GitHub Pages |
+| Correo de verificación | ✅ Se envía; la cuenta figura como «Correo sin verificar» hasta abrirlo |
+| Recuperación de contraseña | ⏳ Pendiente de probar con un correo real |
 
-Para marcarlas como verificadas, sigue la guía y actualiza esta tabla con la fecha y el resultado.
+La cuenta de prueba usada fue `prueba.firebase@murciagram.es`. Puede eliminarse desde **Firebase Console → Authentication → Users** cuando ya no haga falta.
 
 ---
 

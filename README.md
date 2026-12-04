@@ -59,8 +59,9 @@ La galería sigue siendo estática, pero ahora incluye **cuentas de usuario**: r
 
 - **Contraseñas:** las gestiona **Firebase Authentication**. MurciaGram nunca las guarda en Firestore ni en su propio almacenamiento.  <!-- [Funcionalidades] La contrasena la gestiona Firebase, no Firestore. -->
 - **Perfil e historial:** se guardan en Cloud Firestore bajo `usuarios/{uid}` y `usuarios/{uid}/accesos`, con reglas que solo permiten al propietario leer y crear sus datos.
-- **Modo demostración:** mientras `js/firebase-config.js` conserve los valores de ejemplo, la app funciona sin backend y guarda los datos solo en el navegador. La contraseña se protege con PBKDF2-SHA-256 y una sal aleatoria. El aviso amarillo de las páginas indica cuándo está activo.  <!-- [Defensa] Modo demo documentado con PBKDF2 y sal. -->
-- **Para activar Firebase:** sigue [`GUIA-FIREBASE.md`](GUIA-FIREBASE.md). En cuanto pegues una configuración real, el modo demo se desactiva automáticamente.
+- **Firebase activo:** `js/firebase-config.js` ya contiene la configuración real del proyecto `murciagram-fa02c`, con Authentication por correo/contraseña, Firestore y reglas publicadas. El registro y el login funcionan en cualquier dispositivo.
+- **Modo demostración (respaldo):** si se volvieran a poner valores de ejemplo en `js/firebase-config.js`, la app funcionaría sin backend y guardaría los datos solo en el navegador. La contraseña se protege con PBKDF2-SHA-256 y una sal aleatoria. El aviso amarillo de las páginas indica cuándo está activo.  <!-- [Defensa] Modo demo documentado con PBKDF2 y sal. -->
+- **Para conectar otro proyecto Firebase:** sigue [`GUIA-FIREBASE.md`](GUIA-FIREBASE.md). En cuanto pegues una configuración real, el modo demo se desactiva automáticamente.
 
 La política de privacidad incluye un correo de contacto de ejemplo (`privacidad@murciagram.es`) que **debe sustituirse antes de publicar** fuera del ámbito académico.
 
@@ -69,9 +70,9 @@ La política de privacidad incluye un correo de contacto de ejemplo (`privacidad
 | Entorno | Estado | Evidencia |
 | --- | --- | --- |
 | Modo demostración local | ✅ Probado de extremo a extremo | [`PRUEBAS.md`](PRUEBAS.md) |
-| Firebase Authentication + Firestore | ⏳ Código listo, pendiente de configuración real | [`GUIA-FIREBASE.md`](GUIA-FIREBASE.md) |
+| Firebase Authentication + Firestore | ✅ Configurado y probado en local y en GitHub Pages (diciembre de 2026) | [`GUIA-FIREBASE.md`](GUIA-FIREBASE.md) |
 
-En cuanto se pegue una `firebaseConfig` real y se publiquen las reglas, conviene repetir la tabla de pruebas pendientes y actualizar esta sección con la fecha.
+La prueba real se hizo con una cuenta creada desde `registro.html`: alta, cierre de sesión y login posterior correctos, con el perfil guardado en `usuarios/{uid}`.
 
 ---
 

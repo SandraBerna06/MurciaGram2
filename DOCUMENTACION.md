@@ -284,9 +284,9 @@ Las fotografías proceden de **Wikimedia Commons** y se han recortado y optimiza
 | `loading="lazy"` en imágenes fuera del viewport | ✅ |
 | ImageMagick + variantes de imagen | ✅ |
 | Automatización en VS Code | ✅ |
-| Preparación para la fase JavaScript | ✅ |
+| Interacción JavaScript del botón «Me gusta» | ✅ |
 | README documentado | ✅ |
-| Repositorio público y despliegue online | ⏳ Galería original publicada; pendiente de subir la fase de cuentas |
+| Repositorio público y despliegue online | ✅ Galería, cuentas y Firebase publicados en GitHub Pages |
 
 ---
 

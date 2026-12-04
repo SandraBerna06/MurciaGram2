@@ -1,9 +1,12 @@
 # GUÍA DE FIREBASE · MurciaGram
 
-Esta guía explica cómo pasar del **modo demostración** (el que viene activo) a un backend real de **Firebase Authentication + Cloud Firestore**. No necesitas saber Firebase: sigue los pasos en orden.
+Esta guía explica cómo pasar del **modo demostración** a un backend real de **Firebase Authentication + Cloud Firestore**. No necesitas saber Firebase: sigue los pasos en orden.
+
+> [!NOTE]
+> Esta copia del proyecto **ya está conectada** al proyecto `murciagram-fa02c`: Authentication por correo/contraseña, Firestore y reglas están activos, y el aviso de modo demostración permanece oculto. La guía sigue sirviendo para conectar otro proyecto de Firebase o para reproducir la configuración desde cero.
 
 > [!IMPORTANT]
-> El proyecto funciona sin configurar nada. Mientras `js/firebase-config.js` conserve los valores de ejemplo, las páginas de registro, acceso y cuenta usan un modo demostración local y muestran un aviso amarillo. Ese modo sirve para probar la interfaz y el flujo completo, pero **no crea usuarios reales**.
+> Mientras `js/firebase-config.js` conserve los valores de ejemplo, las páginas de registro, acceso y cuenta usan un modo demostración local y muestran un aviso amarillo. Ese modo sirve para probar la interfaz y el flujo completo, pero **no crea usuarios reales**.
 
 ---
 
