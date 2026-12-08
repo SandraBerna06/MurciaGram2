@@ -16,7 +16,7 @@
  * funciona en MODO DEMOSTRACIÓN y guarda los datos solo en este navegador.
  */
 
-export const firebaseConfig = {  // [Tecnologias] Configuracion publica de Firebase. Aqui se pega la real.
+export const firebaseConfig = {  // [Tecnologias] Configuracion publica de Firebase.
   apiKey: "AIzaSyCc4CrtsiQfbQ70KLVVJWEntC544ZqN-rc",
   authDomain: "murciagram-fa02c.firebaseapp.com",
   projectId: "murciagram-fa02c",
