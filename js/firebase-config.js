@@ -35,7 +35,7 @@ const VALORES_DE_EJEMPLO = new Set([
 ]);
 
 /** true solo cuando todos los valores son reales y no de ejemplo. */
-export const isFirebaseConfigured = Object.values(firebaseConfig).every(  // [Defensa] isFirebaseConfigured detecta placeholders y elige demo o Firebase.
+export const isFirebaseConfigured = Object.values(firebaseConfig).every(  //  isFirebaseConfigured detecta placeholders y elige demo o Firebase.
   (valor) => typeof valor === "string" && valor.trim() !== "" && !VALORES_DE_EJEMPLO.has(valor),
 );
 
@@ -44,19 +44,3 @@ export const COLECCION_USUARIOS = "usuarios";  // [Funcionalidades] Coleccion de
 export const SUBCOLECCION_ACCESOS = "accesos";  // [Funcionalidades] Subcoleccion del historial de accesos.
 export const MAX_ACCESOS_VISIBLES = 10;  // [Funcionalidades] Se muestran los 10 ultimos accesos.
 
-// MAPA DE LA RUBRICA · MurciaGram2/js/firebase-config.js
-// ====================================================================
-// Tecnologias y calidad tecnica
-//   · Configuracion de Firebase: 19-26.
-//   · Deteccion de configuracion real: 28-40.
-//   · Nombres de colecciones compartidos: 43-45.
-// Funcionalidades y requisitos
-//   · Si hay placeholders, la app funciona en demo; si se pega una
-//     config real, cambia a Firebase sin tocar la interfaz.
-// Defensa y comprension
-//   · Explicar por que la config web puede ser publica y donde esta
-//     la seguridad real.
-// ====================================================================
-// ESTADO ACTUAL: configuración real del proyecto murciagram-fa02c.
-// Recuerda mantener sandraberna06.github.io en los dominios autorizados
-// de Authentication y publicar las reglas de firestore.rules.
